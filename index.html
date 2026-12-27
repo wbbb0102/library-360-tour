@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="西安电子科技大学图书馆南校区 360° 全景漫游：8 个场景，左侧导航，自动旋转 10 秒一圈，支持鼠标拖动自由观看。">
+  <title>西安电子科技大学图书馆 · 360°全景漫游</title>
+  <link rel="stylesheet" href="pannellum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">720<span>°</span></div>
+        <div>
+          <h1>西电图书馆</h1>
+          <p>南校区 · 全景漫游</p>
+        </div>
+      </div>
+
+      <div class="nav-head">
+        <span>场景导航</span>
+        <span class="nav-count">08</span>
+      </div>
+
+      <nav class="scene-nav" id="sceneNav" aria-label="全景场景导航">
+        <button class="scene-btn is-active" type="button" data-scene="hangpai">
+          <span class="scene-index">01</span>
+          <span class="scene-thumb"><img src="thumbs/hangpai.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">图书馆航拍</span><span class="scene-tag">空中视角</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="zhumen">
+          <span class="scene-index">02</span>
+          <span class="scene-thumb"><img src="thumbs/zhumen.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">主门</span><span class="scene-tag">正门广场</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="dating">
+          <span class="scene-index">03</span>
+          <span class="scene-thumb"><img src="thumbs/dating.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">大厅</span><span class="scene-tag">一层大厅</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="changlangdong">
+          <span class="scene-index">04</span>
+          <span class="scene-thumb"><img src="thumbs/changlangdong.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">文化长廊东</span><span class="scene-tag">主题展陈</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="changlang2">
+          <span class="scene-index">05</span>
+          <span class="scene-thumb"><img src="thumbs/changlang2.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">文化长廊二</span><span class="scene-tag">专题展板</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="bqu">
+          <span class="scene-index">06</span>
+          <span class="scene-thumb"><img src="thumbs/bqu.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">一楼B区</span><span class="scene-tag">借阅服务</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="cqu">
+          <span class="scene-index">07</span>
+          <span class="scene-thumb"><img src="thumbs/cqu.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">一楼C区</span><span class="scene-tag">学习空间</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="zixirukou">
+          <span class="scene-index">08</span>
+          <span class="scene-thumb"><img src="thumbs/zixirukou.jpg" alt=""></span>
+          <span class="scene-meta"><span class="scene-name">A区自习室入口</span><span class="scene-tag">自习室通道</span></span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="foot-row"><span class="foot-dot"></span><span>本地全景资源 · 无广告</span></div>
+        <div class="foot-row"><span class="foot-dot"></span><span>基于 Pannellum 开源引擎</span></div>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div id="viewer" aria-label="360度全景画面"></div>
+
+      <header class="topbar">
+        <div class="current">
+          <div class="current-eyebrow"><span id="curIndex">01</span>&nbsp;/&nbsp;08 · 当前场景</div>
+          <h2 id="curName">图书馆航拍</h2>
+          <p class="current-sub" id="curSub">空中视角 · 图书馆建筑全貌</p>
+        </div>
+
+        <div class="top-actions">
+          <button class="pill-btn" id="autoToggle" type="button" aria-pressed="true" title="开启或暂停自动旋转">
+            <svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span id="autoLabel">自动旋转 · 10秒/圈</span>
+          </button>
+          <button class="icon-btn" id="fullscreenBtn" type="button" title="全屏观看" aria-label="全屏观看">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+              <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="bottom-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6.5" y="2" width="11" height="20" rx="5.5"></rect>
+          <path d="M12 6.5v4"></path>
+        </svg>
+        <span>按住鼠标拖动可自由旋转，松开后恢复自动旋转</span>
+      </div>
+
+      <div class="badge-360">360°<small>PANORAMA</small></div>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>正在载入全景</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="pannellum.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SCENES = [
+        { id: 'hangpai',       name: '图书馆航拍',    sub: '空中视角 · 图书馆建筑全貌' },
+        { id: 'zhumen',        name: '主门',          sub: '正门广场 · 入馆主通道' },
+        { id: 'dating',        name: '大厅',          sub: '一层大厅 · 服务与导览' },
+        { id: 'changlangdong', name: '文化长廊东',    sub: '东侧长廊 · 主题文化展陈' },
+        { id: 'changlang2',    name: '文化长廊二',    sub: '文化长廊 · 专题展板' },
+        { id: 'bqu',           name: '一楼B区',       sub: '一层 B 区 · 借阅服务' },
+        { id: 'cqu',           name: '一楼C区',       sub: '一层 C 区 · 学习空间' },
+        { id: 'zixirukou',     name: 'A区自习室入口', sub: 'A 区 · 自习室通道' }
+      ];
+
+      // 720yun 导出的立方体贴图六面顺序：前、右、后、左、上、下
+      var FACES = ['f', 'r', 'b', 'l', 'u', 'd'];
+      var ROTATE_SPEED = 36; // 度/秒，即 360° / 10 秒
+
+      var params = new URLSearchParams(window.location.search);
+      var startId = params.get('scene');
+      var autoParam = params.get('auto');
+      var yawParam = parseFloat(params.get('yaw'));
+      var startIndex = 0;
+      for (var i = 0; i < SCENES.length; i++) {
+        if (SCENES[i].id === startId) { startIndex = i; break; }
+      }
+      var currentId = SCENES[startIndex].id;
+      var autoOn = autoParam !== '0';
+      var manual = false;
+
+      var sceneConfig = {};
+      SCENES.forEach(function (scene) {
+        sceneConfig[scene.id] = {
+          type: 'cubemap',
+          cubeMap: FACES.map(function (face) {
+            return 'panos/' + scene.id + '/' + face + '.jpg';
+          }),
+          yaw: 0,
+          pitch: 0,
+          hfov: 100
+        };
+      });
+      if (isFinite(yawParam)) {
+        sceneConfig[SCENES[startIndex].id].yaw = yawParam;
+      }
+
+      var viewerEl = document.getElementById('viewer');
+      var loadingEl = document.getElementById('loading');
+      var autoBtn = document.getElementById('autoToggle');
+      var autoLabel = document.getElementById('autoLabel');
+      var fullBtn = document.getElementById('fullscreenBtn');
+      var curIndex = document.getElementById('curIndex');
+      var curName = document.getElementById('curName');
+      var curSub = document.getElementById('curSub');
+      var navBtns = Array.prototype.slice.call(document.querySelectorAll('.scene-btn'));
+
+      var viewer = pannellum.viewer('viewer', {
+        type: 'cubemap',
+        firstScene: currentId,
+        default: { firstScene: currentId },
+        scenes: sceneConfig,
+        autoLoad: true,
+        crossOrigin: window.location.protocol === 'file:' ? false : 'anonymous',
+        showControls: false,
+        showFullscreenCtrl: false,
+        showZoomCtrl: false,
+        draggable: true,
+        mouseZoom: true,
+        keyboardZoom: true,
+        friction: 1,
+        hfov: 100,
+        minHfov: 55,
+        maxHfov: 112,
+        minPitch: -28,
+        maxPitch: 28,
+        autoRotate: false,
+        backgroundColor: [6, 10, 18],
+        strings: { loadingLabel: '正在载入全景' }
+      });
+
+      function updateAutoUI() {
+        autoBtn.classList.toggle('is-off', !autoOn);
+        autoBtn.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
+        autoLabel.textContent = autoOn ? '自动旋转 · 10秒/圈' : '自动旋转已暂停';
+      }
+
+      function updateSceneUI(index) {
+        var scene = SCENES[index];
+        curIndex.textContent = String(index + 1).padStart(2, '0');
+        curName.textContent = scene.name;
+        curSub.textContent = scene.sub;
+        navBtns.forEach(function (btn, i) {
+          btn.classList.toggle('is-active', i === index);
+        });
+      }
+
+      function showLoading() {
+        loadingEl.style.display = '';
+        // 强制回流，保证淡出后的遮罩再次出现时动画正常
+        void loadingEl.offsetWidth;
+        loadingEl.classList.remove('is-hidden');
+      }
+
+      function hideLoading() {
+        loadingEl.classList.add('is-hidden');
+        window.setTimeout(function () {
+          if (loadingEl.classList.contains('is-hidden')) {
+            loadingEl.style.display = 'none';
+          }
+        }, 520);
+      }
+
+      function selectScene(id) {
+        var index = -1;
+        for (var i = 0; i < SCENES.length; i++) {
+          if (SCENES[i].id === id) { index = i; break; }
+        }
+        if (index < 0) return;
+
+        // 每点进一个场景都恢复自动旋转
+        autoOn = true;
+        updateAutoUI();
+        updateSceneUI(index);
+
+        if (id === currentId) return;
+        currentId = id;
+        manual = false;
+        showLoading();
+        viewer.loadScene(id, 0, 0, 100);
+      }
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectScene(btn.getAttribute('data-scene'));
+        });
+      });
+
+      autoBtn.addEventListener('click', function () {
+        autoOn = !autoOn;
+        updateAutoUI();
+      });
+
+      // 按住鼠标/触摸开始手动旋转时，暂停自动旋转；松开后交还给自动旋转
+      viewerEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        manual = true;
+      });
+
+      function endManual() {
+        if (!manual) return;
+        manual = false;
+        if (viewer && viewer.isLoaded()) {
+          viewer.stopMovement();
+        }
+      }
+      window.addEventListener('pointerup', endManual);
+      window.addEventListener('pointercancel', endManual);
+
+      viewer.on('load', function () {
+        hideLoading();
+      });
+      viewer.on('error', function () {
+        hideLoading();
+      });
+
+      // 精确控制自动旋转速度：36°/s，即每 10 秒完成一整圈
+      var lastFrame = performance.now();
+      function animate(now) {
+        var dt = (now - lastFrame) / 1000;
+        lastFrame = now;
+        if (dt > 0.2) dt = 0.2;
+        if (autoOn && !manual && viewer.isLoaded()) {
+          viewer.setYaw(viewer.getYaw() + ROTATE_SPEED * dt, 0);
+        }
+        window.requestAnimationFrame(animate);
+      }
+      window.requestAnimationFrame(animate);
+
+      // 全屏
+      fullBtn.addEventListener('click', function () {
+        var stage = document.getElementById('stage');
+        if (!document.fullscreenElement) {
+          if (stage.requestFullscreen) stage.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      });
+      document.addEventListener('fullscreenchange', function () {
+        var isFull = !!document.fullscreenElement;
+        fullBtn.title = isFull ? '退出全屏' : '全屏观看';
+        fullBtn.setAttribute('aria-label', fullBtn.title);
+      });
+
+      // 调试与验收接口（可在浏览器控制台读取当前状态）
+      window.__tour = {
+        rotateSpeed: ROTATE_SPEED,
+        setYaw: function (yaw) {
+          viewer.setYaw(yaw, 0);
+        },
+        state: function () {
+          return {
+            scene: currentId,
+            autoOn: autoOn,
+            manual: manual,
+            loaded: viewer.isLoaded(),
+            yaw: viewer.getYaw(),
+            hfov: viewer.getHfov()
+          };
+        }
+      };
+
+      updateAutoUI();
+      updateSceneUI(startIndex);
+    })();
+  </script>
+</body>
+</html>
