@@ -177,18 +177,6 @@
       var curSub = document.getElementById('curSub');
       var navBtns = Array.prototype.slice.call(document.querySelectorAll('.scene-btn'));
 
-      window.__dbg = {
-        timerTicks: 0,
-        pollTicks: 0,
-        condTrue: 0,
-        loadEvents: 0,
-        errorEvents: 0,
-        hideCalls: 0,
-        lastIsLoaded: null,
-        autoOn: null,
-        manual: null
-      };
-
       var viewer = pannellum.viewer('viewer', {
         type: 'cubemap',
         firstScene: currentId,
@@ -237,7 +225,6 @@
       }
 
       function hideLoading() {
-        window.__dbg.hideCalls++;
         loadingEl.classList.add('is-hidden');
         window.setTimeout(function () {
           if (loadingEl.classList.contains('is-hidden')) {
@@ -293,11 +280,9 @@
       window.addEventListener('pointercancel', endManual);
 
       viewer.on('load', function () {
-        window.__dbg.loadEvents++;
         hideLoading();
       });
       viewer.on('error', function () {
-        window.__dbg.errorEvents++;
         hideLoading();
       });
 
@@ -305,23 +290,17 @@
       // 用固定时间步长按时间差累加，避免不同浏览器在 rAF 调度上的差异。
       var lastFrame = performance.now();
       window.setInterval(function () {
-        window.__dbg.timerTicks++;
-        window.__dbg.lastIsLoaded = viewer.isLoaded();
-        window.__dbg.autoOn = autoOn;
-        window.__dbg.manual = manual;
         var now = performance.now();
         var dt = (now - lastFrame) / 1000;
         lastFrame = now;
         if (dt > 0.2) dt = 0.2;
         if (autoOn && !manual && viewer.isLoaded()) {
-          window.__dbg.condTrue++;
           viewer.setYaw(viewer.getYaw() + ROTATE_SPEED * dt, 0);
         }
       }, 33);
 
       // 兜底：个别浏览器中 load 事件可能早于回调注册，用轮询保证遮罩会隐藏。
       window.setInterval(function () {
-        window.__dbg.pollTicks++;
         if (viewer.isLoaded() && !loadingEl.classList.contains('is-hidden')) {
           hideLoading();
         }
