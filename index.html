@@ -287,17 +287,24 @@
       });
 
       // 精确控制自动旋转速度：36°/s，即每 10 秒完成一整圈
+      // 用固定时间步长按时间差累加，避免不同浏览器在 rAF 调度上的差异。
       var lastFrame = performance.now();
-      function animate(now) {
+      window.setInterval(function () {
+        var now = performance.now();
         var dt = (now - lastFrame) / 1000;
         lastFrame = now;
         if (dt > 0.2) dt = 0.2;
         if (autoOn && !manual && viewer.isLoaded()) {
           viewer.setYaw(viewer.getYaw() + ROTATE_SPEED * dt, 0);
         }
-        window.requestAnimationFrame(animate);
-      }
-      window.requestAnimationFrame(animate);
+      }, 33);
+
+      // 兜底：个别浏览器中 load 事件可能早于回调注册，用轮询保证遮罩会隐藏。
+      window.setInterval(function () {
+        if (viewer.isLoaded() && !loadingEl.classList.contains('is-hidden')) {
+          hideLoading();
+        }
+      }, 200);
 
       // 全屏
       fullBtn.addEventListener('click', function () {
